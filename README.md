@@ -1,49 +1,51 @@
 # Seavideo Setup
 
-Seavideo CLI 与 Agent Skills 的引导安装包，适用于 **Codex** 和 **Claude Code**。
+English | [简体中文](./README.zh-CN.md)
 
-下载：[`seavideo-setup.zip`](./seavideo-setup.zip)
+Bootstrap installer for Seavideo CLI and Agent Skills, for **Codex** and **Claude Code**.
 
-## 这个包做什么
+Download: [`seavideo-setup.zip`](./seavideo-setup.zip)
 
-`seavideo-setup` 负责把本机的 Seavideo CLI、业务 Skills 和当前 Agent 接到可以一起工作的状态，覆盖：
+## What this package does
 
-- 安装前预检（Node、npm、CLI、当前环境、登录状态）
-- 安装或升级 `@seavideo/cli`
-- 选择 Seavideo 服务环境
-- 引导用户完成 OAuth 登录
-- 验证账户、网关和 CLI 连通性
-- 按需安装画布引擎
-- 把引导 Skill 安装到 Codex / Claude Code 的技能目录
+`seavideo-setup` gets the local Seavideo CLI, business skills, and your current agent into a working state. It covers:
 
-本包只包含**引导技能**。六个业务 Skills 随 CLI 的 `dist/skills/` 分发，装好 CLI 后由 `seavideo agent-skills add` 安装。
+- Pre-install checks (Node, npm, CLI, current environment, sign-in status)
+- Installing or upgrading `@seavideo/cli`
+- Selecting the Seavideo service environment
+- Guiding the user through OAuth sign-in
+- Verifying the account, gateway, and CLI connectivity
+- Installing the canvas engine on demand
+- Installing the setup skill into the Codex / Claude Code skills directory
 
-## 环境要求
+This package contains the **setup skill only**. The six business skills ship with the CLI under `dist/skills/` and are installed with `seavideo agent-skills add` after the CLI is installed.
 
-| 项 | 要求 |
+## Requirements
+
+| Item | Requirement |
 | --- | --- |
 | Node.js | `>= 22.12.0` |
-| npm | 可用 |
-| 网络 | 能访问 npm registry 与 Seavideo 网关 |
-| 平台 | macOS / Windows / Linux |
+| npm | Available |
+| Network | Access to the npm registry and the Seavideo gateway |
+| Platform | macOS / Windows / Linux |
 
-## 快速开始
+## Quick start
 
-### 1. 下载并解压
+### 1. Download and extract
 
-下载 [`seavideo-setup.zip`](./seavideo-setup.zip)，解压后进入 `seavideo-setup/` 目录。
+Download [`seavideo-setup.zip`](./seavideo-setup.zip), extract it, and enter the `seavideo-setup/` directory.
 
-### 2. 一键安装
+### 2. One-step install
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 cd seavideo-setup
-bash scripts/setup.sh          # 安装到当前项目检测到的 Agent
-bash scripts/setup.sh -g       # 安装到用户级 Agent 技能目录
+bash scripts/setup.sh          # Install to the agent detected in the current project
+bash scripts/setup.sh -g       # Install to the user-level agent skills directory
 ```
 
-Windows PowerShell：
+Windows PowerShell:
 
 ```powershell
 cd seavideo-setup
@@ -51,7 +53,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -Global
 ```
 
-只想看写入位置、不实际安装：
+Preview the install locations without writing anything:
 
 ```bash
 bash scripts/setup.sh --dry-run
@@ -61,92 +63,92 @@ bash scripts/setup.sh --dry-run
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -DryRun
 ```
 
-`setup.sh` / `setup.ps1` 会依次执行预检、按需安装 CLI、安装随 CLI 分发的业务 Skills；不会替用户完成登录。
+`setup.sh` / `setup.ps1` run preflight checks, install the CLI when needed, and install the business skills bundled with the CLI. They do not sign you in.
 
-## 手动安装
+## Manual install
 
-如果不想使用一键脚本，可以分步执行。
+If you prefer not to use the one-step script, run the steps individually.
 
-### 安装引导 Skill
+### Install the setup skill
 
-在解压后的 `seavideo-setup/` 目录中执行：
+From the extracted `seavideo-setup/` directory:
 
 ```bash
-# Codex 用户级
+# Codex, user scope
 node scripts/install-skills.mjs --agent codex --scope user
 
-# Codex 项目级
+# Codex, project scope
 node scripts/install-skills.mjs --agent codex --scope project --project /path/to/repo
 
-# Claude Code 用户级
+# Claude Code, user scope
 node scripts/install-skills.mjs --agent claude-code --scope user
 
-# Claude Code 项目级
+# Claude Code, project scope
 node scripts/install-skills.mjs --agent claude-code --scope project --project /path/to/repo
 ```
 
-| Agent | 用户级目录 | 项目级目录 |
+| Agent | User scope | Project scope |
 | --- | --- | --- |
-| Codex | `$CODEX_HOME/skills/`，默认 `~/.codex/skills/` | `<repo>/.agents/skills/` |
+| Codex | `$CODEX_HOME/skills/`, default `~/.codex/skills/` | `<repo>/.agents/skills/` |
 | Claude Code | `~/.claude/skills/` | `<repo>/.claude/skills/` |
 
-### 安装 CLI
+### Install the CLI
 
 ```bash
 npm install -g @seavideo/cli
 seavideo --version
 ```
 
-中国大陆网络可以使用镜像：
+Mainland China users can use a mirror:
 
 ```bash
 npm install -g @seavideo/cli --registry https://registry.npmmirror.com
 ```
 
-镜像只对本次命令生效，安装脚本不会修改全局 npm registry。
+The mirror applies to that command only; the setup scripts do not modify the global npm registry.
 
-### 安装业务 Skills
+### Install business skills
 
 ```bash
-seavideo agent-skills add       # 当前项目检测到的 Agent
-seavideo agent-skills add -g    # 用户级检测到的 Agent
-seavideo agent-skills list      # 核对已安装内容
+seavideo agent-skills add       # Agent detected in the current project
+seavideo agent-skills add -g    # User-level detected agent
+seavideo agent-skills list      # Verify installed skills
 ```
 
-## 接入 Seavideo
+## Connect to Seavideo
 
-首次接入按以下顺序执行：
+For first-time setup, run these in order:
 
 ```bash
-# 1. 预检
+# 1. Preflight
 seavideo --version
 seavideo env current
 seavideo auth status
 
-# 2. 选择国服标准环境（已有自定义环境时保留原配置）
+# 2. Select the standard China release environment (existing custom config is kept)
 seavideo env ensure --preset cn-release --use
 seavideo env current
 
-# 3. 打开浏览器完成 OAuth 授权
+# 3. Complete OAuth in the browser
 seavideo login --oauth
 
-# 4. 验证账户与连通性
+# 4. Verify account and connectivity
 seavideo auth status
 seavideo whoami
 seavideo doctor
 
-# 5. 首个只读调用，返回合法 JSON 即通过（空列表也算）
+# 5. First read-only call: valid JSON means success (an empty list counts)
 seavideo canvas list --json
 ```
 
-如需使用画布引擎，再单独安装（约 200 MB，按需执行）：
+To use the canvas engine, install it separately (about 200 MB, on demand):
 
 ```bash
 seavideo doctor
 seavideo engine install
 ```
 
-## 目录结构
+## Package layout
 
 ```text
 seavideo-setup/
@@ -173,24 +175,24 @@ seavideo-setup/
     └── install-skills.mjs
 ```
 
-## 说明
+## Notes
 
-- 本包不包含账号、密码、Token 或 Cookie；OAuth 授权由用户在浏览器中完成。
-- 安装脚本不会自动修改全局 npm registry、全局 PATH 或 shell 配置。
-- 画布引擎体积较大，不属于普通接入流程，安装前会单独说明。
-- 技能升级跟随 CLI 版本，避免解压包与 CLI 版本不一致。
+- This package contains no account, password, token, or cookie. OAuth authorization is completed by the user in the browser.
+- The setup scripts do not modify the global npm registry, global PATH, or shell configuration.
+- The canvas engine is large and is not part of the normal onboarding flow; it is explained separately before installation.
+- Skills upgrade with the CLI version, so the extracted package stays consistent with the CLI.
 
-## 文档索引
+## Documentation
 
-解压后按需阅读包内文档：
+After extracting, read the bundled docs as needed:
 
-- 安装与 PATH：`references/install.md`
-- 安装到 Codex / Claude Code：`references/install-skills.md`
-- 登录与环境：`references/authentication.md`
-- 常见故障：`references/troubleshooting.md`
-- 平台差异：`references/platforms/`
+- Install and PATH: `references/install.md`
+- Install into Codex / Claude Code: `references/install-skills.md`
+- Sign-in and environments: `references/authentication.md`
+- Troubleshooting: `references/troubleshooting.md`
+- Platform differences: `references/platforms/`
 
-官方资料：
+Official resources:
 
-- Codex Skills：<https://developers.openai.com/codex/skills>
-- Claude Code Skills：<https://code.claude.com/docs/en/skills>
+- Codex Skills: <https://developers.openai.com/codex/skills>
+- Claude Code Skills: <https://code.claude.com/docs/en/skills>
